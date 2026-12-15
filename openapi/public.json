@@ -1,0 +1,3571 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "mastodon.ResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/mastodon/account": {
+      "get": {
+        "description": "Returns one Mastodon account by its numeric id on the chosen instance, from /api/v1/accounts/:id, with counts, profile fields, emojis and every upstream field.",
+        "operationId": "mastodon-account",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon account by id",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/collections": {
+      "get": {
+        "description": "Returns the discoverable account collections (curated lists of accounts with name, description, tag and item count) an account publishes, from the Mastodon 5 /api/v1/accounts/:id/collections endpoint. Servers older than Mastodon 5 answer 404.",
+        "operationId": "mastodon-account-collections",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Skip this many collections; pass next.offset from the previous page.",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Number of collections, 1 to 100 (upstream default 40).",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon account's collections",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/endorsements": {
+      "get": {
+        "description": "Returns the accounts an account endorses (featured profiles on its profile page), from /api/v1/accounts/:id/endorsements.",
+        "operationId": "mastodon-account-endorsements",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return accounts after this one; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts newer than this one.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of accounts, 1 to 80 (upstream default 40).",
+            "in": "query",
+            "maximum": 80,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the accounts a Mastodon account features",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/featured-tags": {
+      "get": {
+        "description": "Returns the hashtags an account features on its profile, each with its post count and last post date, from /api/v1/accounts/:id/featured_tags.",
+        "operationId": "mastodon-account-featured-tags",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon account's featured hashtags",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/followers": {
+      "get": {
+        "description": "Returns a page of the accounts that follow an account, newest follow first, from /api/v1/accounts/:id/followers. Accounts that hide their network return an empty page.",
+        "operationId": "mastodon-account-followers",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of accounts, 1 to 80 (upstream default 40).",
+            "in": "query",
+            "maximum": 80,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon account's followers",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/following": {
+      "get": {
+        "description": "Returns a page of the accounts an account follows, from /api/v1/accounts/:id/following. Accounts that hide their network return an empty page.",
+        "operationId": "mastodon-account-following",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of accounts, 1 to 80 (upstream default 40).",
+            "in": "query",
+            "maximum": 80,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the accounts a Mastodon account follows",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/lookup": {
+      "get": {
+        "description": "Returns one Mastodon account (display name, bio, avatar, header, follower, following and post counts, profile fields, emojis and every other upstream field) for a username or username@domain handle, from the instance's /api/v1/accounts/lookup.",
+        "operationId": "mastodon-account-lookup",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Handle to look up: username for a local account or username@domain for a remote one (a leading @ is ignored).",
+            "in": "query",
+            "name": "acct",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up a Mastodon account by handle",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/account/statuses": {
+      "get": {
+        "description": "Returns a page of an account's public posts, newest first, with media, cards, polls, mentions, tags and engagement counts, from /api/v1/accounts/:id/statuses, filtered by pinned, tagged, only_media, exclude_replies and exclude_reblogs.",
+        "operationId": "mastodon-account-statuses",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return posts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of posts, 1 to 40 (upstream default 20).",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Only the account's pinned posts when true.",
+            "in": "query",
+            "name": "pinned",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts with this hashtag (without #).",
+            "in": "query",
+            "name": "tagged",
+            "type": "string"
+          },
+          {
+            "description": "Only posts with media attachments when true.",
+            "in": "query",
+            "name": "only_media",
+            "type": "boolean"
+          },
+          {
+            "description": "Leave out replies when true.",
+            "in": "query",
+            "name": "exclude_replies",
+            "type": "boolean"
+          },
+          {
+            "description": "Leave out boosts when true.",
+            "in": "query",
+            "name": "exclude_reblogs",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon account's posts",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/accounts": {
+      "get": {
+        "description": "Returns up to 40 Mastodon accounts in one call for a comma-separated list of numeric ids, from the instance's /api/v1/accounts?id[]= endpoint; unknown ids are left out.",
+        "operationId": "mastodon-accounts",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated numeric account ids, 1 to 40.",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get several Mastodon accounts by id",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/collection": {
+      "get": {
+        "description": "Returns one account collection with its items and the member accounts, from the Mastodon 5 /api/v1/collections/:id endpoint.",
+        "operationId": "mastodon-collection",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric collection id from mastodon_account_collections.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Mastodon collection",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/custom-emojis": {
+      "get": {
+        "description": "Returns every custom emoji the server offers (shortcode, image URL, static URL, picker visibility and category), from /api/v1/custom_emojis.",
+        "operationId": "mastodon-custom-emojis",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon server's custom emojis",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/directory": {
+      "get": {
+        "description": "Returns the instance's profile directory of accounts that opted in to discovery, ordered by recent activity or newest, from /api/v1/directory, paged by offset.",
+        "operationId": "mastodon-directory",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "active (default) sorts by recent posting, new by newest account. Allowed values: active, new.",
+            "enum": [
+              "active",
+              "new"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          },
+          {
+            "description": "Only accounts on this instance when true.",
+            "in": "query",
+            "name": "local",
+            "type": "boolean"
+          },
+          {
+            "description": "Skip this many accounts; pass next.offset from the previous page.",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Number of accounts, 1 to 80 (upstream default 40).",
+            "in": "query",
+            "maximum": 80,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the Mastodon profile directory",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance": {
+      "get": {
+        "description": "Returns the server's v2 instance record: domain, title, version, description, usage, thumbnail, languages, configuration limits, registration settings, contact account and rules, from /api/v2/instance.",
+        "operationId": "mastodon-instance",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's description",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/activity": {
+      "get": {
+        "description": "Returns twelve weeks of instance activity (posts, logins and registrations per week), from /api/v1/instance/activity.",
+        "operationId": "mastodon-instance-activity",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's weekly activity",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/domain-blocks": {
+      "get": {
+        "description": "Returns the moderated servers the instance publishes (domain, digest, severity silence or suspend, comment), from /api/v1/instance/domain_blocks. Servers that keep the list private answer 404.",
+        "operationId": "mastodon-instance-domain-blocks",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the domains a Mastodon server blocks",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/extended-description": {
+      "get": {
+        "description": "Returns the server's extended description (the about-page HTML and its last update time), from /api/v1/instance/extended_description.",
+        "operationId": "mastodon-instance-extended-description",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's about page",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/languages": {
+      "get": {
+        "description": "Returns every ISO 639 language code and name the server accepts for posts, from /api/v1/instance/languages.",
+        "operationId": "mastodon-instance-languages",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the languages a Mastodon server supports",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/peers": {
+      "get": {
+        "description": "Returns every domain the instance has seen (often several hundred thousand hostnames, a multi-megabyte response), from /api/v1/instance/peers. Servers can disable it (404).",
+        "operationId": "mastodon-instance-peers",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the servers a Mastodon instance federates with",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/privacy-policy": {
+      "get": {
+        "description": "Returns the server's privacy policy HTML and its update time, from /api/v1/instance/privacy_policy.",
+        "operationId": "mastodon-instance-privacy-policy",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's privacy policy",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/rules": {
+      "get": {
+        "description": "Returns the server rules with text, hint and translations, from /api/v1/instance/rules.",
+        "operationId": "mastodon-instance-rules",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon server's rules",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/terms-of-service": {
+      "get": {
+        "description": "Returns the server's current terms of service (or the version effective on a date) with HTML content and effective date, from /api/v1/instance/terms_of_service. Servers without terms answer 404.",
+        "operationId": "mastodon-instance-terms-of-service",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Effective date of an earlier or upcoming version, YYYY-MM-DD; omit for the current terms.",
+            "in": "query",
+            "name": "date",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's terms of service",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/translation-languages": {
+      "get": {
+        "description": "Returns the source languages the server can machine-translate and the target languages for each, from /api/v1/instance/translation_languages.",
+        "operationId": "mastodon-instance-translation-languages",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the translation language pairs of a Mastodon server",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/instance/v1": {
+      "get": {
+        "description": "Returns the server's legacy v1 instance record (uri, title, descriptions, stats, contact account, rules and configuration), from /api/v1/instance; useful for servers older than Mastodon 4.",
+        "operationId": "mastodon-instance-v1",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's v1 description",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/nodeinfo": {
+      "get": {
+        "description": "Returns the server's NodeInfo 2.0 document (software name and version, protocols, total and active users, local posts, open registrations), from /nodeinfo/2.0.",
+        "operationId": "mastodon-nodeinfo",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon server's NodeInfo",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/oembed": {
+      "get": {
+        "description": "Returns the oEmbed record (author name and URL, provider, embed HTML iframe, width and height) for a post URL on the chosen instance, from /api/oembed.",
+        "operationId": "mastodon-oembed",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Public URL of a post on the chosen instance, such as https://mastodon.social/@Gargron/117743441350216766.",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Maximum embed width in pixels (upstream default 400).",
+            "in": "query",
+            "maximum": 4000,
+            "minimum": 1,
+            "name": "maxwidth",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum embed height in pixels.",
+            "in": "query",
+            "maximum": 4000,
+            "minimum": 1,
+            "name": "maxheight",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the oEmbed card for a Mastodon post URL",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/peers/search": {
+      "get": {
+        "description": "Returns up to ten known server domains that start with a text, from the instance's /api/v1/peers/search used by its federation autocomplete.",
+        "operationId": "mastodon-peers-search",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Domain prefix to complete, such as mastodon.",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the servers a Mastodon instance knows",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/search": {
+      "get": {
+        "description": "Returns accounts, hashtags and posts matching a query from the instance's /api/v2/search, optionally limited to one type. Without a signed-in account servers return no post results and refuse offset paging and remote resolution, so those inputs are not offered.",
+        "operationId": "mastodon-search",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Search text: a name, handle, hashtag or keyword.",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Limit results to one type. Allowed values: accounts, hashtags, statuses.",
+            "enum": [
+              "accounts",
+              "hashtags",
+              "statuses"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Only hashtags the instance moderators have reviewed when true.",
+            "in": "query",
+            "name": "exclude_unreviewed",
+            "type": "boolean"
+          },
+          {
+            "description": "Number of results per type, 1 to 40 (upstream default 20).",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Mastodon accounts, hashtags and posts",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/servers": {
+      "get": {
+        "description": "Returns the joinmastodon.org server picker list (domain, version, description, languages, region, categories, thumbnail, weekly and total users, approval_required), from api.joinmastodon.org/servers, filtered by language, category, region, ownership and sign-up mode.",
+        "operationId": "mastodon-servers",
+        "parameters": [
+          {
+            "description": "Language locale from mastodon_server_languages, such as en, de or ja.",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Server category from mastodon_server_categories, such as tech, art or regional.",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Server region. Allowed values: africa, asia, europe, north_america, oceania, south_america.",
+            "enum": [
+              "africa",
+              "asia",
+              "europe",
+              "north_america",
+              "oceania",
+              "south_america"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "description": "juridicial for servers run by an organisation, natural for servers run by a private person. Allowed values: juridicial, natural.",
+            "enum": [
+              "juridicial",
+              "natural"
+            ],
+            "in": "query",
+            "name": "ownership",
+            "type": "string"
+          },
+          {
+            "description": "instant for open sign-up, manual for sign-up with approval. Allowed values: instant, manual.",
+            "enum": [
+              "instant",
+              "manual"
+            ],
+            "in": "query",
+            "name": "registrations",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find Mastodon servers to join",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/servers/categories": {
+      "get": {
+        "description": "Returns every server category on joinmastodon.org with its server count, optionally for one language, from api.joinmastodon.org/categories; use the values in mastodon_servers.",
+        "operationId": "mastodon-server-categories",
+        "parameters": [
+          {
+            "description": "Count only servers in this language locale.",
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Mastodon server categories",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/servers/languages": {
+      "get": {
+        "description": "Returns every language locale on joinmastodon.org with its name and server count, optionally for one category, from api.joinmastodon.org/languages; use the values in mastodon_servers.",
+        "operationId": "mastodon-server-languages",
+        "parameters": [
+          {
+            "description": "Count only servers in this category.",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Mastodon server languages",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/servers/statistics": {
+      "get": {
+        "description": "Returns daily network-wide totals (server count, user count, monthly active users) for the last month, from api.joinmastodon.org/statistics.",
+        "operationId": "mastodon-server-statistics",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Mastodon network statistics",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/status": {
+      "get": {
+        "description": "Returns one post with its author, content, media, preview card, poll, mentions, tags, quote and engagement counts, from /api/v1/statuses/:id.",
+        "operationId": "mastodon-status",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Mastodon post",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/status/context": {
+      "get": {
+        "description": "Returns the ancestors (posts it replies to) and descendants (replies) of a post, from /api/v1/statuses/:id/context.",
+        "operationId": "mastodon-status-context",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the thread around a Mastodon post",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/status/favourited-by": {
+      "get": {
+        "description": "Returns a page of the accounts that favourited a post, from /api/v1/statuses/:id/favourited_by.",
+        "operationId": "mastodon-status-favourited-by",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of accounts, 1 to 80 (upstream default 40).",
+            "in": "query",
+            "maximum": 80,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the accounts that favourited a Mastodon post",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/status/history": {
+      "get": {
+        "description": "Returns every revision of an edited post (content, spoiler text, sensitivity, media and poll at each edit, oldest first), from /api/v1/statuses/:id/history. An unedited post has one revision.",
+        "operationId": "mastodon-status-history",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the edit history of a Mastodon post",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/status/reblogged-by": {
+      "get": {
+        "description": "Returns a page of the accounts that boosted (reblogged) a post, from /api/v1/statuses/:id/reblogged_by.",
+        "operationId": "mastodon-status-reblogged-by",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of accounts, 1 to 80 (upstream default 40).",
+            "in": "query",
+            "maximum": 80,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the accounts that boosted a Mastodon post",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/statuses": {
+      "get": {
+        "description": "Returns up to 40 posts in one call for a comma-separated list of numeric ids, from /api/v1/statuses?id[]=; unknown or private ids are left out.",
+        "operationId": "mastodon-statuses",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated numeric status ids, 1 to 40.",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get several Mastodon posts by id",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/tag": {
+      "get": {
+        "description": "Returns one hashtag with its canonical name, URL, id and the last seven days of daily uses and accounts, from /api/v1/tags/:name.",
+        "operationId": "mastodon-tag",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Hashtag name without the leading #.",
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Mastodon hashtag",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/tag/timeline": {
+      "get": {
+        "description": "Returns a page of public posts with a hashtag, newest first, from /api/v1/timelines/tag/:hashtag, optionally combined with any, all and none hashtag lists and limited to local, remote or media posts.",
+        "operationId": "mastodon-tag-timeline",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Hashtag name without the leading #.",
+            "in": "query",
+            "name": "tag",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated extra hashtags; posts with any of them also match.",
+            "in": "query",
+            "name": "any",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated hashtags every returned post must also have.",
+            "in": "query",
+            "name": "all",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated hashtags that exclude a post.",
+            "in": "query",
+            "name": "none",
+            "type": "string"
+          },
+          {
+            "description": "Only posts from accounts on this instance when true.",
+            "in": "query",
+            "name": "local",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts from other instances when true.",
+            "in": "query",
+            "name": "remote",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts with media attachments when true.",
+            "in": "query",
+            "name": "only_media",
+            "type": "boolean"
+          },
+          {
+            "description": "Return posts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of posts, 1 to 40 (upstream default 20).",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent Mastodon posts with a hashtag",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/timeline/link": {
+      "get": {
+        "description": "Returns a page of public posts that share a link, newest first, from /api/v1/timelines/link. The URL must be one of the instance's trending links (mastodon_trends_links); other URLs answer 404.",
+        "operationId": "mastodon-link-timeline",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Trending link URL from mastodon_trends_links.",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Return posts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of posts, 1 to 40 (upstream default 20).",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Mastodon posts that share a trending link",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/timeline/public": {
+      "get": {
+        "description": "Returns a page of the instance's public (federated or local) timeline, newest first, from /api/v1/timelines/public. Many servers, mastodon.social included, require sign-in for it and answer 403; mas.to and hachyderm.io serve it publicly.",
+        "operationId": "mastodon-public-timeline",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Only posts from accounts on this instance when true.",
+            "in": "query",
+            "name": "local",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts from other instances when true.",
+            "in": "query",
+            "name": "remote",
+            "type": "boolean"
+          },
+          {
+            "description": "Only posts with media attachments when true.",
+            "in": "query",
+            "name": "only_media",
+            "type": "boolean"
+          },
+          {
+            "description": "Return posts older than this id; pass next.max_id from the previous page.",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts newer than this id.",
+            "in": "query",
+            "name": "since_id",
+            "type": "string"
+          },
+          {
+            "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+            "in": "query",
+            "name": "min_id",
+            "type": "string"
+          },
+          {
+            "description": "Number of posts, 1 to 40 (upstream default 20).",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Mastodon instance's public timeline",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/trends/links": {
+      "get": {
+        "description": "Returns the news articles and other links trending on the instance as preview cards (title, description, publisher, authors, image, language) with seven days of share history, from /api/v1/trends/links, paged by offset.",
+        "operationId": "mastodon-trends-links",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Skip this many links; pass next.offset from the previous page.",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Number of links, 1 to 20 (upstream default 10).",
+            "in": "query",
+            "maximum": 20,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List trending links on Mastodon",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/trends/statuses": {
+      "get": {
+        "description": "Returns the instance's currently trending posts with full content and engagement counts, from /api/v1/trends/statuses, paged by offset.",
+        "operationId": "mastodon-trends-statuses",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Skip this many posts; pass next.offset from the previous page.",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Number of posts, 1 to 40 (upstream default 20).",
+            "in": "query",
+            "maximum": 40,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List trending Mastodon posts",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    },
+    "/mastodon/trends/tags": {
+      "get": {
+        "description": "Returns the instance's trending hashtags, each with seven days of daily uses and accounts, from /api/v1/trends/tags, paged by offset.",
+        "operationId": "mastodon-trends-tags",
+        "parameters": [
+          {
+            "default": "mastodon.social",
+            "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+            "in": "query",
+            "name": "instance",
+            "type": "string"
+          },
+          {
+            "description": "Skip this many hashtags; pass next.offset from the previous page.",
+            "in": "query",
+            "maximum": 100000,
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Number of hashtags, 1 to 20 (upstream default 10).",
+            "in": "query",
+            "maximum": 20,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/mastodon.ResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List trending Mastodon hashtags",
+        "tags": [
+          "mastodon"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "mastodon"
+    }
+  ]
+}
