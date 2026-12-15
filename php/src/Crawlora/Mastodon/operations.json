@@ -1,0 +1,2562 @@
+{
+  "platform": "mastodon",
+  "operationCount": 44,
+  "operationIds": [
+    "mastodon-account",
+    "mastodon-account-collections",
+    "mastodon-account-endorsements",
+    "mastodon-account-featured-tags",
+    "mastodon-account-followers",
+    "mastodon-account-following",
+    "mastodon-account-lookup",
+    "mastodon-account-statuses",
+    "mastodon-accounts",
+    "mastodon-collection",
+    "mastodon-custom-emojis",
+    "mastodon-directory",
+    "mastodon-instance",
+    "mastodon-instance-activity",
+    "mastodon-instance-domain-blocks",
+    "mastodon-instance-extended-description",
+    "mastodon-instance-languages",
+    "mastodon-instance-peers",
+    "mastodon-instance-privacy-policy",
+    "mastodon-instance-rules",
+    "mastodon-instance-terms-of-service",
+    "mastodon-instance-translation-languages",
+    "mastodon-instance-v1",
+    "mastodon-link-timeline",
+    "mastodon-nodeinfo",
+    "mastodon-oembed",
+    "mastodon-peers-search",
+    "mastodon-public-timeline",
+    "mastodon-search",
+    "mastodon-server-categories",
+    "mastodon-server-languages",
+    "mastodon-server-statistics",
+    "mastodon-servers",
+    "mastodon-status",
+    "mastodon-status-context",
+    "mastodon-status-favourited-by",
+    "mastodon-status-history",
+    "mastodon-status-reblogged-by",
+    "mastodon-statuses",
+    "mastodon-tag",
+    "mastodon-tag-timeline",
+    "mastodon-trends-links",
+    "mastodon-trends-statuses",
+    "mastodon-trends-tags"
+  ],
+  "methods": {
+    "account": "mastodon-account",
+    "account_collections": "mastodon-account-collections",
+    "account_endorsements": "mastodon-account-endorsements",
+    "account_featured_tags": "mastodon-account-featured-tags",
+    "account_followers": "mastodon-account-followers",
+    "account_following": "mastodon-account-following",
+    "account_lookup": "mastodon-account-lookup",
+    "account_statuses": "mastodon-account-statuses",
+    "accounts": "mastodon-accounts",
+    "collection": "mastodon-collection",
+    "custom_emojis": "mastodon-custom-emojis",
+    "directory": "mastodon-directory",
+    "instance": "mastodon-instance",
+    "instance_activity": "mastodon-instance-activity",
+    "instance_domain_blocks": "mastodon-instance-domain-blocks",
+    "instance_extended_description": "mastodon-instance-extended-description",
+    "instance_languages": "mastodon-instance-languages",
+    "instance_peers": "mastodon-instance-peers",
+    "instance_privacy_policy": "mastodon-instance-privacy-policy",
+    "instance_rules": "mastodon-instance-rules",
+    "instance_terms_of_service": "mastodon-instance-terms-of-service",
+    "instance_translation_languages": "mastodon-instance-translation-languages",
+    "instance_v1": "mastodon-instance-v1",
+    "nodeinfo": "mastodon-nodeinfo",
+    "oembed": "mastodon-oembed",
+    "peers_search": "mastodon-peers-search",
+    "search": "mastodon-search",
+    "servers": "mastodon-servers",
+    "server_categories": "mastodon-server-categories",
+    "server_languages": "mastodon-server-languages",
+    "server_statistics": "mastodon-server-statistics",
+    "status": "mastodon-status",
+    "status_context": "mastodon-status-context",
+    "status_favourited_by": "mastodon-status-favourited-by",
+    "status_history": "mastodon-status-history",
+    "status_reblogged_by": "mastodon-status-reblogged-by",
+    "statuses": "mastodon-statuses",
+    "tag": "mastodon-tag",
+    "tag_timeline": "mastodon-tag-timeline",
+    "link_timeline": "mastodon-link-timeline",
+    "public_timeline": "mastodon-public-timeline",
+    "trends_links": "mastodon-trends-links",
+    "trends_statuses": "mastodon-trends-statuses",
+    "trends_tags": "mastodon-trends-tags"
+  },
+  "operations": {
+    "mastodon-account": {
+      "id": "mastodon-account",
+      "method": "GET",
+      "path": "/mastodon/account",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-collections": {
+      "id": "mastodon-account-collections",
+      "method": "GET",
+      "path": "/mastodon/account/collections",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Skip this many collections; pass next.offset from the previous page.",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Number of collections, 1 to 100 (upstream default 40).",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-endorsements": {
+      "id": "mastodon-account-endorsements",
+      "method": "GET",
+      "path": "/mastodon/account/endorsements",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return accounts after this one; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts newer than this one.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of accounts, 1 to 80 (upstream default 40).",
+          "in": "query",
+          "maximum": 80,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-featured-tags": {
+      "id": "mastodon-account-featured-tags",
+      "method": "GET",
+      "path": "/mastodon/account/featured-tags",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-followers": {
+      "id": "mastodon-account-followers",
+      "method": "GET",
+      "path": "/mastodon/account/followers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of accounts, 1 to 80 (upstream default 40).",
+          "in": "query",
+          "maximum": 80,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-following": {
+      "id": "mastodon-account-following",
+      "method": "GET",
+      "path": "/mastodon/account/following",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of accounts, 1 to 80 (upstream default 40).",
+          "in": "query",
+          "maximum": 80,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-lookup": {
+      "id": "mastodon-account-lookup",
+      "method": "GET",
+      "path": "/mastodon/account/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "acct",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Handle to look up: username for a local account or username@domain for a remote one (a leading @ is ignored).",
+          "in": "query",
+          "name": "acct",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-account-statuses": {
+      "id": "mastodon-account-statuses",
+      "method": "GET",
+      "path": "/mastodon/account/statuses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pinned",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "tagged",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "only_media",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "exclude_replies",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "exclude_reblogs",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric account id on the chosen instance (from mastodon_account_lookup or any account object).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return posts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of posts, 1 to 40 (upstream default 20).",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Only the account's pinned posts when true.",
+          "in": "query",
+          "name": "pinned",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts with this hashtag (without #).",
+          "in": "query",
+          "name": "tagged",
+          "type": "string"
+        },
+        {
+          "description": "Only posts with media attachments when true.",
+          "in": "query",
+          "name": "only_media",
+          "type": "boolean"
+        },
+        {
+          "description": "Leave out replies when true.",
+          "in": "query",
+          "name": "exclude_replies",
+          "type": "boolean"
+        },
+        {
+          "description": "Leave out boosts when true.",
+          "in": "query",
+          "name": "exclude_reblogs",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-accounts": {
+      "id": "mastodon-accounts",
+      "method": "GET",
+      "path": "/mastodon/accounts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated numeric account ids, 1 to 40.",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-collection": {
+      "id": "mastodon-collection",
+      "method": "GET",
+      "path": "/mastodon/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric collection id from mastodon_account_collections.",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-custom-emojis": {
+      "id": "mastodon-custom-emojis",
+      "method": "GET",
+      "path": "/mastodon/custom-emojis",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-directory": {
+      "id": "mastodon-directory",
+      "method": "GET",
+      "path": "/mastodon/directory",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "active",
+            "new"
+          ]
+        },
+        {
+          "name": "local",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "active (default) sorts by recent posting, new by newest account. Allowed values: active, new.",
+          "enum": [
+            "active",
+            "new"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "description": "Only accounts on this instance when true.",
+          "in": "query",
+          "name": "local",
+          "type": "boolean"
+        },
+        {
+          "description": "Skip this many accounts; pass next.offset from the previous page.",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Number of accounts, 1 to 80 (upstream default 40).",
+          "in": "query",
+          "maximum": 80,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance": {
+      "id": "mastodon-instance",
+      "method": "GET",
+      "path": "/mastodon/instance",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-activity": {
+      "id": "mastodon-instance-activity",
+      "method": "GET",
+      "path": "/mastodon/instance/activity",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-domain-blocks": {
+      "id": "mastodon-instance-domain-blocks",
+      "method": "GET",
+      "path": "/mastodon/instance/domain-blocks",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-extended-description": {
+      "id": "mastodon-instance-extended-description",
+      "method": "GET",
+      "path": "/mastodon/instance/extended-description",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-languages": {
+      "id": "mastodon-instance-languages",
+      "method": "GET",
+      "path": "/mastodon/instance/languages",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-peers": {
+      "id": "mastodon-instance-peers",
+      "method": "GET",
+      "path": "/mastodon/instance/peers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-privacy-policy": {
+      "id": "mastodon-instance-privacy-policy",
+      "method": "GET",
+      "path": "/mastodon/instance/privacy-policy",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-rules": {
+      "id": "mastodon-instance-rules",
+      "method": "GET",
+      "path": "/mastodon/instance/rules",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-terms-of-service": {
+      "id": "mastodon-instance-terms-of-service",
+      "method": "GET",
+      "path": "/mastodon/instance/terms-of-service",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Effective date of an earlier or upcoming version, YYYY-MM-DD; omit for the current terms.",
+          "in": "query",
+          "name": "date",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-translation-languages": {
+      "id": "mastodon-instance-translation-languages",
+      "method": "GET",
+      "path": "/mastodon/instance/translation-languages",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-instance-v1": {
+      "id": "mastodon-instance-v1",
+      "method": "GET",
+      "path": "/mastodon/instance/v1",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-nodeinfo": {
+      "id": "mastodon-nodeinfo",
+      "method": "GET",
+      "path": "/mastodon/nodeinfo",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-oembed": {
+      "id": "mastodon-oembed",
+      "method": "GET",
+      "path": "/mastodon/oembed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "maxwidth",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "maxheight",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Public URL of a post on the chosen instance, such as https://mastodon.social/@Gargron/117743441350216766.",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Maximum embed width in pixels (upstream default 400).",
+          "in": "query",
+          "maximum": 4000,
+          "minimum": 1,
+          "name": "maxwidth",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum embed height in pixels.",
+          "in": "query",
+          "maximum": 4000,
+          "minimum": 1,
+          "name": "maxheight",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-peers-search": {
+      "id": "mastodon-peers-search",
+      "method": "GET",
+      "path": "/mastodon/peers/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Domain prefix to complete, such as mastodon.",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-search": {
+      "id": "mastodon-search",
+      "method": "GET",
+      "path": "/mastodon/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "accounts",
+            "hashtags",
+            "statuses"
+          ]
+        },
+        {
+          "name": "exclude_unreviewed",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Search text: a name, handle, hashtag or keyword.",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Limit results to one type. Allowed values: accounts, hashtags, statuses.",
+          "enum": [
+            "accounts",
+            "hashtags",
+            "statuses"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Only hashtags the instance moderators have reviewed when true.",
+          "in": "query",
+          "name": "exclude_unreviewed",
+          "type": "boolean"
+        },
+        {
+          "description": "Number of results per type, 1 to 40 (upstream default 20).",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-servers": {
+      "id": "mastodon-servers",
+      "method": "GET",
+      "path": "/mastodon/servers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "africa",
+            "asia",
+            "europe",
+            "north_america",
+            "oceania",
+            "south_america"
+          ]
+        },
+        {
+          "name": "ownership",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "juridicial",
+            "natural"
+          ]
+        },
+        {
+          "name": "registrations",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "instant",
+            "manual"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Language locale from mastodon_server_languages, such as en, de or ja.",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Server category from mastodon_server_categories, such as tech, art or regional.",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Server region. Allowed values: africa, asia, europe, north_america, oceania, south_america.",
+          "enum": [
+            "africa",
+            "asia",
+            "europe",
+            "north_america",
+            "oceania",
+            "south_america"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string"
+        },
+        {
+          "description": "juridicial for servers run by an organisation, natural for servers run by a private person. Allowed values: juridicial, natural.",
+          "enum": [
+            "juridicial",
+            "natural"
+          ],
+          "in": "query",
+          "name": "ownership",
+          "type": "string"
+        },
+        {
+          "description": "instant for open sign-up, manual for sign-up with approval. Allowed values: instant, manual.",
+          "enum": [
+            "instant",
+            "manual"
+          ],
+          "in": "query",
+          "name": "registrations",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-server-categories": {
+      "id": "mastodon-server-categories",
+      "method": "GET",
+      "path": "/mastodon/servers/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Count only servers in this language locale.",
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-server-languages": {
+      "id": "mastodon-server-languages",
+      "method": "GET",
+      "path": "/mastodon/servers/languages",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Count only servers in this category.",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-server-statistics": {
+      "id": "mastodon-server-statistics",
+      "method": "GET",
+      "path": "/mastodon/servers/statistics",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-status": {
+      "id": "mastodon-status",
+      "method": "GET",
+      "path": "/mastodon/status",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-status-context": {
+      "id": "mastodon-status-context",
+      "method": "GET",
+      "path": "/mastodon/status/context",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-status-favourited-by": {
+      "id": "mastodon-status-favourited-by",
+      "method": "GET",
+      "path": "/mastodon/status/favourited-by",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of accounts, 1 to 80 (upstream default 40).",
+          "in": "query",
+          "maximum": 80,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-status-history": {
+      "id": "mastodon-status-history",
+      "method": "GET",
+      "path": "/mastodon/status/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-status-reblogged-by": {
+      "id": "mastodon-status-reblogged-by",
+      "method": "GET",
+      "path": "/mastodon/status/reblogged-by",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Numeric status id on the chosen instance (from a timeline, trend or search result).",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return accounts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return accounts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of accounts, 1 to 80 (upstream default 40).",
+          "in": "query",
+          "maximum": 80,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-statuses": {
+      "id": "mastodon-statuses",
+      "method": "GET",
+      "path": "/mastodon/statuses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated numeric status ids, 1 to 40.",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-tag": {
+      "id": "mastodon-tag",
+      "method": "GET",
+      "path": "/mastodon/tag",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Hashtag name without the leading #.",
+          "in": "query",
+          "name": "name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-tag-timeline": {
+      "id": "mastodon-tag-timeline",
+      "method": "GET",
+      "path": "/mastodon/tag/timeline",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "any",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "all",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "none",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "local",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "remote",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "only_media",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Hashtag name without the leading #.",
+          "in": "query",
+          "name": "tag",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated extra hashtags; posts with any of them also match.",
+          "in": "query",
+          "name": "any",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated hashtags every returned post must also have.",
+          "in": "query",
+          "name": "all",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated hashtags that exclude a post.",
+          "in": "query",
+          "name": "none",
+          "type": "string"
+        },
+        {
+          "description": "Only posts from accounts on this instance when true.",
+          "in": "query",
+          "name": "local",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts from other instances when true.",
+          "in": "query",
+          "name": "remote",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts with media attachments when true.",
+          "in": "query",
+          "name": "only_media",
+          "type": "boolean"
+        },
+        {
+          "description": "Return posts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of posts, 1 to 40 (upstream default 20).",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-link-timeline": {
+      "id": "mastodon-link-timeline",
+      "method": "GET",
+      "path": "/mastodon/timeline/link",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Trending link URL from mastodon_trends_links.",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Return posts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of posts, 1 to 40 (upstream default 20).",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-public-timeline": {
+      "id": "mastodon-public-timeline",
+      "method": "GET",
+      "path": "/mastodon/timeline/public",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "local",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "remote",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "only_media",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "since_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Only posts from accounts on this instance when true.",
+          "in": "query",
+          "name": "local",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts from other instances when true.",
+          "in": "query",
+          "name": "remote",
+          "type": "boolean"
+        },
+        {
+          "description": "Only posts with media attachments when true.",
+          "in": "query",
+          "name": "only_media",
+          "type": "boolean"
+        },
+        {
+          "description": "Return posts older than this id; pass next.max_id from the previous page.",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts newer than this id.",
+          "in": "query",
+          "name": "since_id",
+          "type": "string"
+        },
+        {
+          "description": "Return posts immediately newer than this id; pass prev.min_id to page backwards.",
+          "in": "query",
+          "name": "min_id",
+          "type": "string"
+        },
+        {
+          "description": "Number of posts, 1 to 40 (upstream default 20).",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-trends-links": {
+      "id": "mastodon-trends-links",
+      "method": "GET",
+      "path": "/mastodon/trends/links",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Skip this many links; pass next.offset from the previous page.",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Number of links, 1 to 20 (upstream default 10).",
+          "in": "query",
+          "maximum": 20,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-trends-statuses": {
+      "id": "mastodon-trends-statuses",
+      "method": "GET",
+      "path": "/mastodon/trends/statuses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Skip this many posts; pass next.offset from the previous page.",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Number of posts, 1 to 40 (upstream default 20).",
+          "in": "query",
+          "maximum": 40,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "mastodon-trends-tags": {
+      "id": "mastodon-trends-tags",
+      "method": "GET",
+      "path": "/mastodon/trends/tags",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "instance",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "mastodon.social",
+          "description": "Mastodon server hostname, such as mastodon.social, mas.to or hachyderm.io (default mastodon.social). Public hostnames only: no scheme other than https, no port, path, user info or IP address.",
+          "in": "query",
+          "name": "instance",
+          "type": "string"
+        },
+        {
+          "description": "Skip this many hashtags; pass next.offset from the previous page.",
+          "in": "query",
+          "maximum": 100000,
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Number of hashtags, 1 to 20 (upstream default 10).",
+          "in": "query",
+          "maximum": 20,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
